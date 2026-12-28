@@ -1,0 +1,13 @@
+{
+  "name": "dopehub-module-notes",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Быстрые заметки — демо-модуль DopeHub",
+  "scripts": {
+    "pack": "node scripts/pack.mjs"
+  },
+  "devDependencies": {
+    "fflate": "0.8.2"
+  }
+}

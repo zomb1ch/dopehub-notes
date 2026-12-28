@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "com.dopehub.notes",
+  "name": "Быстрые заметки",
+  "version": "1.0.0",
+  "summary": "Короткие заметки с закреплением, поиском по последним записям и локальным хранением.",
+  "description": "Демонстрационный модуль DopeHub. Показывает полный цикл: декларативные настройки, быстрые действия, собственную панель и хранение данных в каталоге модуля. Заметки никогда не покидают ваш компьютер.",
+  "author": "DopeHub",
+  "category": "Продуктивность",
+  "icon": "notebook-pen",
+  "accent": "#F6B44B",
+  "repo": "zomb1ch/dopehub-notes",
+  "homepage": "https://github.com/zomb1ch/dopehub-notes",
+  "license": "MIT",
+  "minHubVersion": "0.1.0",
+  "timeoutMs": 8000,
+  "runtime": {
+    "command": "node",
+    "args": ["backend/index.mjs"]
+  },
+  "permissions": ["storage"],
+  "settings": [
+    {
+      "key": "sort_order",
+      "type": "select",
+      "label": "Порядок заметок",
+      "description": "Как располагать заметки на панели модуля.",
+      "default": "newest",
+      "options": [
+        { "value": "newest", "label": "Сначала новые" },
+        { "value": "oldest", "label": "Сначала старые" }
+      ]
+    },
+    {
+      "key": "pinned_first",
+      "type": "toggle",
+      "label": "Закреплённые сверху",
+      "description": "Закреплённые заметки всегда отображаются первыми.",
+      "default": true
+    },
+    {
+      "key": "default_pinned",
+      "type": "toggle",
+      "label": "Закреплять новые заметки",
+      "description": "Каждая новая заметка сразу получает закрепление.",
+      "default": false
+    },
+    {
+      "key": "show_preview",
+      "type": "toggle",
+      "label": "Показывать список заметок",
+      "description": "Если выключить, на панели останется только статистика.",
+      "default": true
+    },
+    {
+      "key": "max_preview",
+      "type": "range",
+      "label": "Заметок на панели",
+      "description": "Сколько последних записей показывать в списке.",
+      "default": 4,
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "unit": "шт."
+    }
+  ],
+  "actions": [
+    {
+      "id": "add_note",
+      "label": "Добавить заметку",
+      "description": "Новая заметка появится в начале списка.",
+      "icon": "plus",
+      "style": "primary",
+      "inputs": [
+        {
+          "key": "text",
+          "type": "textarea",
+          "label": "Текст заметки",
+          "placeholder": "Например: проверить обновление модулей…",
+          "required": true,
+          "rows": 4,
+          "maxLength": 2000
+        }
+      ]
+    },
+    {
+      "id": "clear_notes",
+      "label": "Очистить всё",
+      "description": "Удаляет все заметки из локального хранилища.",
+      "icon": "trash-2",
+      "style": "danger",
+      "confirm": "Удалить все заметки? Это действие нельзя отменить."
+    }
+  ]
+}
